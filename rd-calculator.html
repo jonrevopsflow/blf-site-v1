@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R&amp;D Tax Credit Calculator | Big Life Financial</title>
+<meta name="description" content="Estimate your federal R&amp;D tax credit. Estimate only, not tax advice.">
+<link rel="icon" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=dm-serif-display:400,400i|roboto:300,400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/rd-calc.css">
+<meta name="robots" content="noindex">
+</head>
+<body class="lp-rd-calculator">
+<script>document.documentElement.classList.add('js')</script>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="Big Life Financial logo" width="40" height="40">BIG LIFE FINANCIAL</a>
+  <nav class="links" aria-label="Primary"><a href="/tax-strategy">Tax Strategy</a><a href="/build-wealth">Build Wealth</a><a href="/rd-tax-credits" class="active">R&amp;D Tax Credits</a><a href="/business-growth">Business Growth</a><a href="/team">Team</a><div class="dd"><button aria-haspopup="true">More <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg></button><div class="dd-menu"><a href="/tax-strategy">Tax Strategy</a><a href="/financial-gps">Financial GPS</a><a href="/wyw">Wealth Your Way</a><a href="/tax-strategy-book">Tax Strategy Book</a><a href="https://biglifefinancial.com/growth-funding" class="ext" target="_blank" rel="noopener">Get Growth Funding</a><a href="https://biglifefinancial.com/health-insurance" class="ext" target="_blank" rel="noopener">Health Insurance</a><a href="/calculators">Calculators</a><a href="https://www.youtube.com/channel/UCizOCPJqijbE1y2o2ANSCag" class="ext" target="_blank" rel="noopener">YouTube</a><a href="/terms-conditions">Terms &amp; Conditions</a><a href="/privacy-policy">Privacy Policy</a><a href="https://scheduler.zoom.us/brandon-allen-j7w46l/wealthgapintro" class="ext" target="_blank" rel="noopener">Work With Us</a><a href="/vault-access">Vault Access</a></div></div></nav>
+  <a class="btn" href="https://scheduler.zoom.us/brandon-allen-j7w46l/wealthgapintro" target="_blank" rel="noopener">Start Strategy</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false" id="mb"><span></span><span></span></button>
+</div></header>
+<div class="mnav" id="mnav"><a href="/tax-strategy">Tax Strategy</a><a href="/build-wealth">Build Wealth</a><a href="/rd-tax-credits">R&amp;D Tax Credits</a><a href="/business-growth">Business Growth</a><a href="/team">Team</a><div class="sub">More</div><a href="/tax-strategy">Tax Strategy</a><a href="/financial-gps">Financial GPS</a><a href="/wyw">Wealth Your Way</a><a href="/tax-strategy-book">Tax Strategy Book</a><a href="https://biglifefinancial.com/growth-funding" class="ext" target="_blank" rel="noopener">Get Growth Funding</a><a href="https://biglifefinancial.com/health-insurance" class="ext" target="_blank" rel="noopener">Health Insurance</a><a href="/calculators">Calculators</a><a href="https://www.youtube.com/channel/UCizOCPJqijbE1y2o2ANSCag" class="ext" target="_blank" rel="noopener">YouTube</a><a href="/terms-conditions">Terms &amp; Conditions</a><a href="/privacy-policy">Privacy Policy</a><a href="https://scheduler.zoom.us/brandon-allen-j7w46l/wealthgapintro" class="ext" target="_blank" rel="noopener">Work With Us</a><a href="/vault-access">Vault Access</a><a class="btn" href="https://scheduler.zoom.us/brandon-allen-j7w46l/wealthgapintro" target="_blank" rel="noopener">Start Strategy</a></div>
+<main>
+<!-- PLACEHOLDER COPY: headline, lead, step titles, helper text and button labels are working stand-ins until Copy's copy.md lands. The 95% line and the client example are verbatim from rd-tax-credits.html. -->
+<section class="rdc-hero" aria-labelledby="rdc-h1"><div class="wrap">
+  <div>
+    <h1 id="rdc-h1">R&amp;D Tax Credit Calculator</h1>
+    <p class="lead">Answer a few quick questions to see a ballpark federal R&amp;D credit for your business.</p>
+    <ul class="rdc-ticks">
+      <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Takes about a minute</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>No records needed, rough numbers are fine</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Estimate only, not tax advice</span></li>
+    </ul>
+    <p class="rdc-claim">95% Of Qualifying Business Never Claim This Money</p>
+  </div>
+  <div class="rdc-card" id="rdc">
+    <div class="rdc-top"><span id="rdc-stepno">Step 1 of 4</span><span class="rdc-time">About 1 minute</span></div>
+    <div class="rdc-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <p class="rdc-sr" id="rdc-live" role="status" aria-live="polite" aria-atomic="true"></p>
+    <form novalidate autocomplete="on">
+
+      <div class="rdc-step" data-step="0">
+        <h2 tabindex="-1">Your business basics</h2>
+        <p class="rdc-sub">Rough numbers are fine.</p>
+        <div class="rdc-f"><label for="f-industry">What industry are you in?</label>
+          <select id="f-industry" aria-describedby="e-industry" required><option value="">Choose your industry</option></select>
+          <p class="rdc-err" id="e-industry" role="alert"></p></div>
+        <div class="rdc-f"><label for="f-wages">Total wages for people who design, build, test or improve products and processes<span class="hint">Yearly, in dollars</span></label>
+          <div class="rdc-pre"><span aria-hidden="true">$</span><input type="text" id="f-wages" inputmode="decimal" placeholder="600,000" aria-describedby="e-wages" autocomplete="off"></div>
+          <p class="rdc-err" id="e-wages" role="alert"></p></div>
+        <div class="rdc-row">
+          <div class="rdc-f"><label for="f-state">Your state</label>
+            <select id="f-state" aria-describedby="e-state" autocomplete="address-level1"><option value="">Choose your state</option></select>
+            <p class="rdc-err" id="e-state" role="alert"></p></div>
+          <div class="rdc-f"><div class="lbl" id="first-lbl">Is this your first year claiming?</div>
+            <div class="rdc-pills" role="radiogroup" aria-labelledby="first-lbl">
+              <label><input type="radio" name="first" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="first" value="no" checked><span>No</span></label>
+              <label><input type="radio" name="first" value="unsure"><span>Not sure</span></label>
+            </div></div>
+        </div>
+        <div class="rdc-acts"><button type="submit" class="btn next">Continue</button></div>
+      </div>
+
+      <div class="rdc-step" data-step="1" hidden>
+        <h2 tabindex="-1">Refine your numbers</h2>
+        <p class="rdc-sub">Optional, but it sharpens the estimate.</p>
+        <div class="rdc-f"><label for="f-share">Share of those wages that go to R&amp;D work<span class="hint">We start with a typical share for your industry. Move it to fit your business.</span></label>
+          <div class="rdc-slider"><input type="range" id="f-share" value="50"><output id="f-share-out" for="f-share">50%</output></div></div>
+        <div class="rdc-f"><label for="f-supplies">Supplies used in testing or prototypes<span class="hint">Yearly, not equipment you depreciate</span></label>
+          <div class="rdc-pre"><span aria-hidden="true">$</span><input type="text" id="f-supplies" inputmode="decimal" placeholder="0" aria-describedby="e-supplies" autocomplete="off"></div>
+          <p class="rdc-err" id="e-supplies" role="alert"></p></div>
+        <div class="rdc-f"><label for="f-contractors">Paid to U.S. contractors for R&amp;D work<span class="hint">Yearly. About 65% of this counts.</span></label>
+          <div class="rdc-pre"><span aria-hidden="true">$</span><input type="text" id="f-contractors" inputmode="decimal" placeholder="0" aria-describedby="e-contractors" autocomplete="off"></div>
+          <p class="rdc-err" id="e-contractors" role="alert"></p></div>
+        <div class="rdc-f"><label for="f-revenue">Yearly revenue<span class="hint">Optional</span></label>
+          <div class="rdc-pre"><span aria-hidden="true">$</span><input type="text" id="f-revenue" inputmode="decimal" placeholder="0" aria-describedby="e-revenue" autocomplete="off"></div>
+          <p class="rdc-err" id="e-revenue" role="alert"></p></div>
+        <div class="rdc-acts"><button type="button" class="btn ghost" data-back>Back</button><button type="submit" class="btn next">Continue</button></div>
+      </div>
+
+      <div class="rdc-step" data-step="2" hidden>
+        <h2 tabindex="-1">Where should we send your estimate?</h2>
+        <p class="rdc-sub">Your estimate is ready. Enter your details to unlock it.</p>
+        <div class="rdc-gate">
+          <div class="rdc-res rdc-blur" aria-hidden="true">
+            <div class="k">Estimated federal credit</div>
+            <div class="range">$00,000 to $00,000</div>
+            <div class="likely">Most likely <b>$00,000</b></div>
+            <dl><div><dt>State credit</dt><dd>Varies by state</dd></div><div><dt>Earlier years</dt><dd><b>$00,000</b></dd></div></dl>
+          </div>
+          <div class="rdc-form">
+            <h3>Unlock your estimate</h3>
+            <div class="rdc-f"><label for="f-name">Name</label><input type="text" id="f-name" autocomplete="name" aria-describedby="e-name"><p class="rdc-err" id="e-name" role="alert"></p></div>
+            <div class="rdc-f"><label for="f-email">Email</label><input type="email" id="f-email" autocomplete="email" aria-describedby="e-email"><p class="rdc-err" id="e-email" role="alert"></p></div>
+            <div class="rdc-f"><label for="f-phone">Phone</label><input type="tel" id="f-phone" autocomplete="tel" inputmode="tel" aria-describedby="e-phone"><p class="rdc-err" id="e-phone" role="alert"></p></div>
+            <p class="rdc-consent">By continuing, you agree that Big Life Financial may contact you about your estimate. See our <a href="/privacy-policy">Privacy Policy</a>. <!-- PLACEHOLDER: consent wording, needs compliance review --></p>
+            <div class="rdc-acts"><button type="button" class="btn ghost" id="rdc-edit">Edit my answers</button><button type="submit" class="btn next">Show my estimate</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rdc-step" data-step="3" hidden>
+        <h2 tabindex="-1">Your estimate</h2>
+        <div class="rdc-res">
+          <div class="k">Estimated federal credit</div>
+          <div class="range" id="r-range"></div>
+          <div class="likely">Most likely <b id="r-likely"></b></div>
+          <dl>
+            <div><dt>State credit</dt><dd id="r-state"></dd></div>
+            <div><dt>Earlier years (amended returns)</dt><dd id="r-lookback"></dd><dd id="r-lookback-note"></dd></div>
+          </dl>
+        </div>
+        <p class="rdc-status">A BLF specialist can review your numbers and tell you what you may actually qualify for.</p>
+        <div class="rdc-cta">
+          <a class="btn" href="https://scheduler.zoom.us/brandon-allen-j7w46l/r-d-intro-call" target="_blank" rel="noopener">Schedule Your Free R&amp;D Credit Review</a>
+          <button type="button" class="btn ghost" id="rdc-again">Run another estimate</button>
+        </div>
+      </div>
+    </form>
+    <p class="rdc-disc"><strong>Estimate only. Not tax advice.</strong> This is a rough illustration, not a promise of any credit or refund. Actual credits depend on your records, IRS and state rules and review by a qualified tax professional. Credits for earlier years depend on open tax years. See our <a href="/earnings-disclaimer" style="text-decoration:underline">Earnings Disclaimer</a>.</p>
+  </div>
+</div></section>
+<section class="sec t-blue"><div class="wrap"><div class="rowx"><div class="flow c"><p>Client Example</p>
+<p>Manufacturing Company: $380K Recovered</p>
+<p>Industry: Custom manufacturing, $8M revenue</p>
+<p>Result: $380,000 in R&amp;D credits over three years. Applied retroactively. Cash refund received.</p>
+<!-- PLACEHOLDER: results-vary disclaimer for this example, needs compliance review (see spec.md section 11) -->
+</div></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="fgrid five">
+    <div><a class="brand" href="/"><img src="/assets/logo.png" alt="Big Life Financial logo" width="40" height="40">BIG LIFE FINANCIAL</a><p style="max-width:320px">Building family offices for business owners who refuse to settle for middle-class outcomes.</p></div>
+    <div><h4>SERVICES</h4><ul><li><a href="/tax-strategy">Tax Strategy</a></li><li><a href="/build-wealth">Build Wealth</a></li><li><a href="/rd-tax-credits">R&amp;D Tax Credits</a></li><li><a href="/business-growth">Business Growth</a></li><li><a class="ext" href="https://biglifefinancial.com/growth-funding" target="_blank" rel="noopener">Get Growth Funding</a></li></ul></div>
+    <div><h4>COMPANY</h4><ul><li><a href="/team">Team</a></li><li><a href="/contact-us">Contact</a></li></ul></div>
+    <div><h4>MORE</h4><ul><li><a href="/services">Services</a></li><li><a href="/about">About</a></li><li><a href="/testimonials">Testimonials</a></li><li><a href="/resources">Resources</a></li><li><a href="/financial-gps">Financial GPS</a></li><li><a href="/calculators">Calculators</a></li><li><a href="/offer">Offer</a></li><li><a href="/affiliate-program">Affiliate Program</a></li></ul></div>
+    <div><h4>CONNECT</h4><p style="margin-bottom:18px">Ready to build your family office?</p><a class="btn" href="https://scheduler.zoom.us/brandon-allen-j7w46l/wealthgapintro" target="_blank" rel="noopener" style="font-size:15px;padding:12px 20px">Start Strategy</a></div>
+  </div>
+  <div class="fbot"><span>&copy; 2026 Big Life Financial. All rights reserved.</span><span><a href="/privacy-policy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/terms-conditions">Terms</a> &nbsp;&middot;&nbsp; <a href="/earnings-disclaimer">Earnings Disclaimer</a></span></div>
+</div></footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/rd-calc.js"></script>
+</body>
+</html>

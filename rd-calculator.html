@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R&amp;D Tax Credit Calculator | Big Life Financial</title>
-<meta name="description" content="Estimate your federal R&amp;D tax credit. Estimate only, not tax advice.">
+<meta name="description" content="Get a free estimate of your federal R&amp;D tax credit in about a minute. Estimate only, not tax advice.">
 <link rel="icon" href="/assets/logo.png">
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=dm-serif-display:400,400i|roboto:300,400,500,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/desk.css" media="(min-width:1024px)">
 <link rel="stylesheet" href="/assets/rd-calc.css">
 <meta name="robots" content="noindex">
 </head>
-<body class="lp-rd-calculator">
+<body class="lp lp-rd-calculator">
 <script>document.documentElement.classList.add('js')</script>
 <header class="nav" id="nav"><div class="wrap">
   <a class="brand" href="/"><img src="/assets/logo.png" alt="Big Life Financial logo" width="40" height="40">BIG LIFE FINANCIAL</a>
@@ -22,112 +23,152 @@
 </div></header>
 <div class="mnav" id="mnav"><a href="/tax-strategy">Tax Strategy</a><a href="/build-wealth">Build Wealth</a><a href="/rd-tax-credits">R&amp;D Tax Credits</a><a href="/business-growth">Business Growth</a><a href="/team">Team</a><div class="sub">More</div><a href="/tax-strategy">Tax Strategy</a><a href="/financial-gps">Financial GPS</a><a href="/wyw">Wealth Your Way</a><a href="/tax-strategy-book">Tax Strategy Book</a><a href="https://biglifefinancial.com/growth-funding" class="ext" target="_blank" rel="noopener">Get Growth Funding</a><a href="https://biglifefinancial.com/health-insurance" class="ext" target="_blank" rel="noopener">Health Insurance</a><a href="/calculators">Calculators</a><a href="https://www.youtube.com/channel/UCizOCPJqijbE1y2o2ANSCag" class="ext" target="_blank" rel="noopener">YouTube</a><a href="/terms-conditions">Terms &amp; Conditions</a><a href="/privacy-policy">Privacy Policy</a><a href="https://scheduler.zoom.us/brandon-allen-j7w46l/wealthgapintro" class="ext" target="_blank" rel="noopener">Work With Us</a><a href="/vault-access">Vault Access</a><a class="btn" href="https://scheduler.zoom.us/brandon-allen-j7w46l/wealthgapintro" target="_blank" rel="noopener">Start Strategy</a></div>
 <main>
-<!-- PLACEHOLDER COPY: headline, lead, step titles, helper text and button labels are working stand-ins until Copy's copy.md lands. The 95% line and the client example are verbatim from rd-tax-credits.html. -->
-<section class="rdc-hero" aria-labelledby="rdc-h1"><div class="wrap">
-  <div>
-    <h1 id="rdc-h1">R&amp;D Tax Credit Calculator</h1>
-    <p class="lead">Answer a few quick questions to see a ballpark federal R&amp;D credit for your business.</p>
-    <ul class="rdc-ticks">
-      <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Takes about a minute</span></li>
-      <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>No records needed, rough numbers are fine</span></li>
-      <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Estimate only, not tax advice</span></li>
-    </ul>
-    <p class="rdc-claim">95% Of Qualifying Business Never Claim This Money</p>
-  </div>
-  <div class="rdc-card" id="rdc">
-    <div class="rdc-top"><span id="rdc-stepno">Step 1 of 4</span><span class="rdc-time">About 1 minute</span></div>
-    <div class="rdc-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <p class="rdc-sr" id="rdc-live" role="status" aria-live="polite" aria-atomic="true"></p>
-    <form novalidate autocomplete="on">
+<section class="calc-hero" aria-labelledby="rdc-h1"><div class="wrap">
+<!-- COPY: copy.md v1.1 (DRAFT, not approved by Jon). DESIGN: design/src (calc.css). Placeholders are marked in rd-calc.js CONFIG and in HTML comments. -->
+<div class="hl"><p class="eyebrow-s">R&amp;D Tax Credits</p><h1 id="rdc-h1">Easily Claim Research &amp; Development Credits</h1>
+<p class="lead">95% Of Qualifying Business Never Claim This Money</p>
+<p class="lead2">Answer a few questions. Get a free estimate range in about 1 minute.</p>
+<div class="hctas"><a class="cbtn" href="#rdc" id="rdc-start">Start My Free Estimate <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="link" href="https://scheduler.zoom.us/brandon-allen-j7w46l/r-d-intro-call" target="_blank" rel="noopener">Schedule Your Free R&amp;D Credit Review</a></div>
+<p class="trust">Estimate only. Not tax advice. Your actual credit is confirmed by a qualified tax professional.</p></div>
+<div class="calc-card"><div class="rc" id="rdc"><div class="rc-body">
+<div class="rc-top"><span class="stepk" id="rdc-stepno">Step 1 of 4</span><span class="time"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.5"/></svg> About 1 minute</span></div>
+<ol class="stp" aria-label="Progress"><li class="cur" aria-current="step"><span class="n">1</span><span class="t">Business</span></li><li><span class="n">2</span><span class="t">Numbers</span></li><li><span class="n">3</span><span class="t">Details</span></li><li><span class="n">4</span><span class="t">Results</span></li></ol>
+<p class="sr" id="rdc-live" role="status" aria-live="polite" aria-atomic="true"></p>
+<form novalidate autocomplete="on">
 
-      <div class="rdc-step" data-step="0">
-        <h2 tabindex="-1">Your business basics</h2>
-        <p class="rdc-sub">Rough numbers are fine.</p>
-        <div class="rdc-f"><label for="f-industry">What industry are you in?</label>
-          <select id="f-industry" aria-describedby="e-industry" required><option value="">Choose your industry</option></select>
-          <p class="rdc-err" id="e-industry" role="alert"></p></div>
-        <div class="rdc-f"><label for="f-wages">Total wages for people who design, build, test or improve products and processes<span class="hint">Yearly, in dollars</span></label>
-          <div class="rdc-pre"><span aria-hidden="true">$</span><input type="text" id="f-wages" inputmode="decimal" placeholder="600,000" aria-describedby="e-wages" autocomplete="off"></div>
-          <p class="rdc-err" id="e-wages" role="alert"></p></div>
-        <div class="rdc-row">
-          <div class="rdc-f"><label for="f-state">Your state</label>
-            <select id="f-state" aria-describedby="e-state" autocomplete="address-level1"><option value="">Choose your state</option></select>
-            <p class="rdc-err" id="e-state" role="alert"></p></div>
-          <div class="rdc-f"><div class="lbl" id="first-lbl">Is this your first year claiming?</div>
-            <div class="rdc-pills" role="radiogroup" aria-labelledby="first-lbl">
-              <label><input type="radio" name="first" value="yes"><span>Yes</span></label>
-              <label><input type="radio" name="first" value="no" checked><span>No</span></label>
-              <label><input type="radio" name="first" value="unsure"><span>Not sure</span></label>
-            </div></div>
-        </div>
-        <div class="rdc-acts"><button type="submit" class="btn next">Continue</button></div>
-      </div>
+<div class="rdc-step" data-step="0"><h2 tabindex="-1">Start With the Basics</h2><p class="sub">Four quick answers. Rough numbers are fine. Change them anytime.</p>
+<div class="fld" id="w-industry"><label for="f-industry">What does your business do?</label><select id="f-industry" class="ctl ph" aria-describedby="e-industry"><option value="">Choose your industry</option></select><p class="hint">You don't need a lab. You need a process.</p><p class="msg" id="e-industry" role="alert" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.6v4M8 10.9v.1"/></svg><span></span></p></div>
+<div class="fld" id="w-wages"><label for="f-wages">How much did you pay in W-2 wages last year?</label><div class="pre"><input id="f-wages" class="ctl" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="e-wages"></div><p class="hint">Total wages for your team. On the next step, you'll tell us how much of that time went to improving things.</p><p class="msg" id="e-wages" role="alert" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.6v4M8 10.9v.1"/></svg><span></span></p></div>
+<div class="row2 pl"><div class="fld" id="w-state"><label for="f-state">Which state is your business in?</label><select id="f-state" class="ctl ph" aria-describedby="e-state" autocomplete="address-level1"><option value="">Choose your state</option></select><p class="hint">Some states offer their own R&amp;D credit on top of the federal one.</p><p class="msg" id="e-state" role="alert" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.6v4M8 10.9v.1"/></svg><span></span></p></div>
+<div class="fld" role="radiogroup" aria-labelledby="claimed"><span class="lbl" id="claimed">Is this your first time claiming R&amp;D credits?</span><div class="seg"><label class="pill"><input type="radio" name="first" value="yes"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Yes</label><label class="pill on"><input type="radio" name="first" value="no" checked><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>No</label><label class="pill"><input type="radio" name="first" value="unsure"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Not sure</label></div><p class="hint">Most owners have never claimed. That's normal.</p></div></div>
+<div class="actions"><button type="submit" class="cbtn">Continue <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div></div>
 
-      <div class="rdc-step" data-step="1" hidden>
-        <h2 tabindex="-1">Refine your numbers</h2>
-        <p class="rdc-sub">Optional, but it sharpens the estimate.</p>
-        <div class="rdc-f"><label for="f-share">Share of those wages that go to R&amp;D work<span class="hint">We start with a typical share for your industry. Move it to fit your business.</span></label>
-          <div class="rdc-slider"><input type="range" id="f-share" value="50"><output id="f-share-out" for="f-share">50%</output></div></div>
-        <div class="rdc-f"><label for="f-supplies">Supplies used in testing or prototypes<span class="hint">Yearly, not equipment you depreciate</span></label>
-          <div class="rdc-pre"><span aria-hidden="true">$</span><input type="text" id="f-supplies" inputmode="decimal" placeholder="0" aria-describedby="e-supplies" autocomplete="off"></div>
-          <p class="rdc-err" id="e-supplies" role="alert"></p></div>
-        <div class="rdc-f"><label for="f-contractors">Paid to U.S. contractors for R&amp;D work<span class="hint">Yearly. About 65% of this counts.</span></label>
-          <div class="rdc-pre"><span aria-hidden="true">$</span><input type="text" id="f-contractors" inputmode="decimal" placeholder="0" aria-describedby="e-contractors" autocomplete="off"></div>
-          <p class="rdc-err" id="e-contractors" role="alert"></p></div>
-        <div class="rdc-f"><label for="f-revenue">Yearly revenue<span class="hint">Optional</span></label>
-          <div class="rdc-pre"><span aria-hidden="true">$</span><input type="text" id="f-revenue" inputmode="decimal" placeholder="0" aria-describedby="e-revenue" autocomplete="off"></div>
-          <p class="rdc-err" id="e-revenue" role="alert"></p></div>
-        <div class="rdc-acts"><button type="button" class="btn ghost" data-back>Back</button><button type="submit" class="btn next">Continue</button></div>
-      </div>
+<div class="rdc-step" data-step="1" hidden><h2 tabindex="-1">Sharpen the Estimate</h2><p class="sub">These are optional. Know them? Add them. Don't? Leave them blank.</p>
+<div class="fld"><div class="sl-head"><label class="lbl" for="f-share">How much of your team's time goes to improving products, processes or systems?</label><span class="sl-val" id="f-share-out" aria-hidden="true">50%</span></div>
+<input id="f-share" class="rng" type="range" min="5" max="100" step="5" value="50"><div class="scale"><span>5%</span><span>100%</span></div>
+<p class="hint" id="share-hint">We started you at a typical share. Slide it to match your business.</p></div>
+<div class="row2 b"><div class="fld" id="w-supplies"><label for="f-supplies">Supplies used in testing or development</label><div class="pre"><input id="f-supplies" class="ctl" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="e-supplies"></div><p class="hint">Materials used up while building, testing or refining. Not equipment you depreciate.</p><p class="msg" id="e-supplies" role="alert" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.6v4M8 10.9v.1"/></svg><span></span></p></div>
+<div class="fld" id="w-contractors"><label for="f-contractors">U.S. contractors who helped with that work</label><div class="pre"><input id="f-contractors" class="ctl" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="e-contractors"></div><p class="hint">Outside engineers, developers or specialists based in the U.S.</p><p class="msg" id="e-contractors" role="alert" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.6v4M8 10.9v.1"/></svg><span></span></p></div></div>
+<!-- TODO: prior 3-year average R&D spend field (hidden when first claim is Yes) for the 14% ASC branch. Dropped for the demo per the BLF client bot. -->
+<div class="row2 b"><div class="fld" id="w-revenue"><label for="f-revenue">Annual revenue</label><div class="pre"><input id="f-revenue" class="ctl" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="e-revenue"></div><p class="hint">Helps us check options for newer, smaller businesses.</p><p class="msg" id="e-revenue" role="alert" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.6v4M8 10.9v.1"/></svg><span></span></p></div>
+<div class="fld" role="radiogroup" aria-labelledby="yrs"><span class="lbl" id="yrs">How long has your business had revenue?</span><div class="seg"><label class="pill"><input type="radio" name="years" value="lt5"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Under 5 years</label><label class="pill"><input type="radio" name="years" value="gte5"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>5 years or more</label></div></div></div>
+<div class="actions"><button type="button" class="cbtn outline" data-back>Back</button><button type="submit" class="cbtn">Continue <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div></div>
 
-      <div class="rdc-step" data-step="2" hidden>
-        <h2 tabindex="-1">Where should we send your estimate?</h2>
-        <p class="rdc-sub">Your estimate is ready. Enter your details to unlock it.</p>
-        <div class="rdc-gate">
-          <div class="rdc-res rdc-blur" aria-hidden="true">
-            <div class="k">Estimated federal credit</div>
-            <div class="range">$00,000 to $00,000</div>
-            <div class="likely">Most likely <b>$00,000</b></div>
-            <dl><div><dt>State credit</dt><dd>Varies by state</dd></div><div><dt>Earlier years</dt><dd><b>$00,000</b></dd></div></dl>
-          </div>
-          <div class="rdc-form">
-            <h3>Unlock your estimate</h3>
-            <div class="rdc-f"><label for="f-name">Name</label><input type="text" id="f-name" autocomplete="name" aria-describedby="e-name"><p class="rdc-err" id="e-name" role="alert"></p></div>
-            <div class="rdc-f"><label for="f-email">Email</label><input type="email" id="f-email" autocomplete="email" aria-describedby="e-email"><p class="rdc-err" id="e-email" role="alert"></p></div>
-            <div class="rdc-f"><label for="f-phone">Phone</label><input type="tel" id="f-phone" autocomplete="tel" inputmode="tel" aria-describedby="e-phone"><p class="rdc-err" id="e-phone" role="alert"></p></div>
-            <p class="rdc-consent">By continuing, you agree that Big Life Financial may contact you about your estimate. See our <a href="/privacy-policy">Privacy Policy</a>. <!-- PLACEHOLDER: consent wording, needs compliance review --></p>
-            <div class="rdc-acts"><button type="button" class="btn ghost" id="rdc-edit">Edit my answers</button><button type="submit" class="btn next">Show my estimate</button></div>
-          </div>
-        </div>
-      </div>
+<div class="rdc-step" data-step="2" hidden><h2 tabindex="-1">Your Estimate Is Ready</h2><p class="sub">Tell us where to send it. You'll see your range right away. <!-- COPY also says "We'll email you a copy too": removed until the GHL webhook and email are wired --></p>
+<div class="blurwrap" aria-hidden="true"><div class="est locked"><div class="k">Estimated federal credit range</div><div class="fg">$00,000 <small>to</small> $00,000</div><span class="lockchip"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.8"/><path d="M5.2 7V5.2a2.8 2.8 0 015.6 0V7"/></svg> Unlocks when you send your details</span></div>
+<div class="rrow m"><span>State credit</span><b>$00,000</b></div><div class="rrow m"><span>Possible credits from earlier years</span><b>$00,000</b></div></div>
+<p class="sr">Your estimate appears after you send your details.</p>
+<div class="fld" id="w-name"><label for="f-name">Full name</label><input id="f-name" class="ctl" type="text" placeholder="First and last name" autocomplete="name" aria-describedby="e-name"><p class="msg" id="e-name" role="alert" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.6v4M8 10.9v.1"/></svg><span></span></p></div>
+<div class="row2"><div class="fld" id="w-email"><label for="f-email">Email</label><input id="f-email" class="ctl" type="email" placeholder="you@yourbusiness.com" autocomplete="email" aria-describedby="e-email"><p class="hint">We'll send your estimate here.</p><p class="msg" id="e-email" role="alert" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.6v4M8 10.9v.1"/></svg><span></span></p></div>
+<div class="fld" id="w-phone"><label for="f-phone">Phone</label><input id="f-phone" class="ctl" type="tel" inputmode="tel" placeholder="(555) 555-5555" autocomplete="tel" aria-describedby="e-phone"><p class="hint">So an R&amp;D specialist can walk you through your numbers.</p><p class="msg" id="e-phone" role="alert" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.6v4M8 10.9v.1"/></svg><span></span></p></div></div>
+<div class="fld" id="w-consent"><label class="chk" for="f-consent"><input type="checkbox" id="f-consent" aria-describedby="e-consent"><span>By checking this box, I agree that Big Life Financial may contact me at the phone number and email I provided, including by call, text message and email, about my estimate and its services. Calls and texts may use automated technology. Consent is not a condition of any purchase. Message and data rates may apply. Message frequency varies. Reply STOP to opt out of texts. See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-conditions">Terms</a>.</span></label><p class="msg" id="e-consent" role="alert" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.6v4M8 10.9v.1"/></svg><span></span></p></div>
+<div class="actions"><button type="submit" class="cbtn">Show My Estimate <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+<p class="linkrow"><button type="button" class="link linkbtn" id="rdc-edit">Edit my answers</button></p></div>
 
-      <div class="rdc-step" data-step="3" hidden>
-        <h2 tabindex="-1">Your estimate</h2>
-        <div class="rdc-res">
-          <div class="k">Estimated federal credit</div>
-          <div class="range" id="r-range"></div>
-          <div class="likely">Most likely <b id="r-likely"></b></div>
-          <dl>
-            <div><dt>State credit</dt><dd id="r-state"></dd></div>
-            <div><dt>Earlier years (amended returns)</dt><dd id="r-lookback"></dd><dd id="r-lookback-note"></dd></div>
-          </dl>
-        </div>
-        <p class="rdc-status">A BLF specialist can review your numbers and tell you what you may actually qualify for.</p>
-        <div class="rdc-cta">
-          <a class="btn" href="https://scheduler.zoom.us/brandon-allen-j7w46l/r-d-intro-call" target="_blank" rel="noopener">Schedule Your Free R&amp;D Credit Review</a>
-          <button type="button" class="btn ghost" id="rdc-again">Run another estimate</button>
-        </div>
-      </div>
-    </form>
-    <p class="rdc-disc"><strong>Estimate only. Not tax advice.</strong> This is a rough illustration, not a promise of any credit or refund. Actual credits depend on your records, IRS and state rules and review by a qualified tax professional. Credits for earlier years depend on open tax years. See our <a href="/earnings-disclaimer" style="text-decoration:underline">Earnings Disclaimer</a>.</p>
-  </div>
+<div class="rdc-step" data-step="3" hidden><h2 tabindex="-1">Your Estimated R&amp;D Credit</h2>
+<div class="res-top"><span class="chip"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg> Estimate</span><p class="lab">Estimated federal credit range</p><p class="big"><span id="r-low"></span> <small>to</small> <span id="r-high"></span></p>
+<div class="rng3" role="img" id="r-img"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+<div class="r3"><span>Conservative<b id="r-low2"></b></span><span class="likely">Most likely<b id="r-likely"></b></span><span>Upper end<b id="r-high2"></b></span></div>
+<p class="framing">Based on what you shared. Your real number depends on your records and a full review.</p></div>
+<div class="rrow"><span id="r-state-l">State credit<small id="r-state-n"></small></span><b>To confirm</b></div>
+<div class="rrow"><span>Possible credits from earlier years<small>Because the work has already been done, credits can often be applied retroactively to prior years.</small></span><b id="r-lookback"></b></div>
+<div class="okbox"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span><!-- COPY says "A copy is on its way to {email}". Not true in this prototype (no email is sent), so not claimed. -->Your estimate is ready.</span></div>
+<div class="credits"><p class="ct">Actual Tax Credits. Not Deductions.</p><ul><li>R&amp;D credits directly reduce tax liability.</li><li>Dollar-for-dollar reduction in taxes owed.</li><li>In some cases, they result in cash back.</li><li>In other cases, they reduce current or future taxes.</li></ul></div>
+<p class="nextp"><b>Next step: a Complimentary Feasibility Review.</b> Initial interview about how your business operates. Review conducted by R&amp;D specialist, not a salesperson. Done at our expense. No obligation.</p>
+<div class="actions"><a class="cbtn gold" href="https://scheduler.zoom.us/brandon-allen-j7w46l/r-d-intro-call" target="_blank" rel="noopener">Schedule My Free R&amp;D Credit Review <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+<div class="actions" style="margin-top:12px"><button type="button" class="cbtn outline" style="flex:1" id="rdc-again">Run Another Estimate</button></div></div>
+</form>
+<p class="disc">Estimate only. Not tax advice. No guaranteed outcome. Results must be confirmed by a qualified tax professional.</p>
+</div></div>
+<p class="disc-out">This calculator gives a general estimate only, based on the information you enter and simplified assumptions. It is not tax, legal or accounting advice, and it is not an offer or a guarantee of any credit, refund or outcome. Actual eligibility and credit amounts depend on your specific facts, records, IRS and state rules, and limits that may apply. Any credit must be reviewed and confirmed by a qualified tax professional. Individual results vary. <!-- PLACEHOLDER: legal review --></p></div>
 </div></section>
-<section class="sec t-blue"><div class="wrap"><div class="rowx"><div class="flow c"><p>Client Example</p>
+<section class="sec t-blue"><div class="wrap"><div class="rowx"><div class="flow c" data-r><h2>Money You Already Earned.</h2>
+<h3>(But Haven&#x27;t Claimed Yet)</h3>
+<p class="big">R&amp;D tax credits aren&#x27;t just for tech companies.</p>
+<p>If you&#x27;re trying anything new or innovative you might qualify.</p>
+<p>Dental/Healthcare. Automotive. Manufacturing. Construction. Product development.</p>
+<p>The IRS allows credits for innovation, improvement, and technical problem-solving.</p>
+<p class="big">Most accountants don&#x27;t bring it up.</p>
+<p>Not because it&#x27;s aggressive. Because they don&#x27;t understand it.</p>
+<p>R&amp;D Tax Credit are a specialization that most tax pros have never been trained on, it&#x27;s not their fault.</p></div></div></div></section>
+<section class="sec "><div class="wrap"><div class="rowx"><div class="flow c" data-r><p>$20M+</p>
+<p>Free feasibility review - no obligation</p>
+<p>100%</p>
+<p>Business Owners Served</p>
+<p>Up To 3 Years</p>
+<p>Retroactive credits often available</p></div></div></div></section>
+<section class="sec dk-navy"><div class="wrap"><div class="rowx"><div class="flow c" data-r><h2>You Don&#x27;t Need a Lab. You Need a Process.</h2>
+<p>Manufacturing</p>
+<p>Developing new products, improving processes, refining production methods, solving technical challenges</p>
+<p>Construction</p>
+<p>Engineering solutions, custom fabrication, innovative building methods, technical problem-solving</p>
+<p>Technology &amp; Software</p>
+<p>Product development, system architecture, algorithm design, platform engineering</p>
+<p>Healthcare</p>
+<p>Dental &amp; chiropractic practices, functional medicine innovations, treatment protocols, medical devices</p>
+<p>Engineering</p>
+<p>Design iteration, testing, refinement, systematic experimentation, technical uncertainty resolution</p>
+<p>Product Development</p>
+<p>Creating, improving, or refining products using scientific or technical methods</p></div></div></div></section>
+<section class="sec t-cream"><div class="wrap"><div class="rowx"><div class="flow c" data-r><h2>The Four-Part Test</h2>
+<h3>You qualify if your work involves:</h3>
+<p>1. Attempting to improve a product, process, or system</p>
+<p>2. Dealing with uncertainty about the best approach</p>
+<p>3. Applying technical knowledge grounded in science or engineering</p>
+<p>4. Testing, refining, or iterating to resolve that uncertainty</p>
+<p>Most business owners disqualify themselves before anyone ever looks.</p>
+<p class="big">The right move isn&#x27;t guessing. It&#x27;s reviewing.</p></div></div></div></section>
+<section class="sec "><div class="wrap"><div class="rowx"><div class="flow c" data-r><h2>Free Review. No Risk. Clear Outcome.</h2>
+<p>01</p>
+<p>Complimentary Feasibility Review</p>
+<p>Initial interview about how your business operates. High-level document collection. Review conducted by R&amp;D specialist, not a salesperson.</p>
+<p class="big">Done at our expense. No obligation.</p>
+<p>02</p>
+<p>Qualification Decision</p>
+<p>You either qualify or you don&#x27;t. If you don&#x27;t qualify, you invested time, not money. If you do qualify, you choose whether to proceed.</p>
+<p class="big">No pressure either way.</p>
+<p>03</p>
+<p>Formal Credit Study (If Engaged)</p>
+<p>Detailed interviews, documentation of qualifying activities, allocation of qualifying expenses, preparation of credit calculation and supporting workpapers.</p>
+<p class="big">Defensible. Documented. Specialist-prepared.</p>
+<p>04</p>
+<p>Filing Flexibility</p>
+<p>Once the study is complete, our accounting firm can handle the filing, or your existing CPA can use the completed study.</p>
+<p class="big">Goal is the outcome, not control.</p></div></div></div></section>
+<section class="sec dk-teal"><div class="wrap"><div class="rowx"><div class="flow c" data-r><h2>Actual Tax Credits.</h2>
+<h3>Not Deductions.</h3>
+<p class="big">R&amp;D credits directly reduce tax liability.</p>
+<p class="big">Dollar-for-dollar reduction in taxes owed.</p>
+<p class="big">In some cases, they result in cash back.</p>
+<p>In other cases, they reduce current or future taxes.</p>
+<p>Because the work has already been done, credits can often be applied retroactively to prior years.</p>
+<p>This is why R&amp;D credits are considered low-hanging fruit when applicable.</p>
+<div class="fig"><img src="/assets/img/6967d707cd8665177427c558.jpg" alt="" loading="lazy"></div>
+<p>One-Time Recovery</p>
+<p>Some clients do a one-time study to capture prior-year credits. Recover 3-7 years of missed opportunities. Inject capital back into the business.</p>
+<p>Ongoing Strategy</p>
+<p>Others qualify on an ongoing basis and integrate R&amp;D credits into their annual tax strategy. Systematic capture of qualifying activities year over year.</p>
+<p>The decision depends on your business, whether qualifying activities continue, and how it fits into your broader tax plan.</p></div></div></div></section>
+<section class="sec t-blue"><div class="wrap"><div class="rowx"><div class="flow c" data-r><p>Client Example</p>
 <p>Manufacturing Company: $380K Recovered</p>
 <p>Industry: Custom manufacturing, $8M revenue</p>
+<p>Situation: Developing custom solutions for clients. Iterative design process. Technical problem-solving. Never considered R&amp;D credits.</p>
+<p>What We Found: Qualified under all four tests. Systematic experimentation. Technical uncertainty. Process refinement. Product improvement.</p>
 <p>Result: $380,000 in R&amp;D credits over three years. Applied retroactively. Cash refund received.</p>
-<!-- PLACEHOLDER: results-vary disclaimer for this example, needs compliance review (see spec.md section 11) -->
-</div></div></div></section>
+<p>What They Did With It: Paid down debt. Invested in equipment. Freed up working capital. Integrated into ongoing tax strategy.</p></div></div></div></section>
+<section class="sec "><div class="wrap"><div class="rowx"><div class="flow c" data-r><h2>Most Firms Serve Large Enterprises.</h2>
+<h3>Most CPAs Don&#x27;t Offer This at All.</h3>
+<p class="big">You sit in the gap.</p>
+<ul class="checks"><li><span class="cb"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg></span><span>We serve low- to mid-market business owners.</span></li><li><span class="cb"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg></span><span>We make the qualification process accessible.</span></li><li><span class="cb"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg></span><span>We use specialists who know how to defend the work.</span></li><li><span class="cb"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg></span><span>We integrate R&amp;D credits into a broader tax and wealth strategy.</span></li></ul>
+<p>This isn&#x27;t a one-off gimmick. It&#x27;s part of a coordinated approach.</p></div></div></div></section>
+<section class="sec dk-navy"><div class="wrap"><div class="rowx"><div class="flow c" data-r><h2>R&amp;D Credits Are a Lever, Not the Strategy</h2>
+<p>When applicable, they:</p>
+<ul class="checks"><li><span class="cb"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg></span><span>Reduce current tax exposure</span></li><li><span class="cb"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg></span><span>Free up capital</span></li><li><span class="cb"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg></span><span>Increase liquidity</span></li><li><span class="cb"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg></span><span>Create fuel for wealth acceleration</span></li></ul>
+<p>That capital is then intentionally routed into:</p>
+<p>Savings. Investment. De-risking. Long-term planning.</p>
+<p>This is why R&amp;D credits often sit inside a larger tax engagement, but can also stand alone as a specialized service.</p></div></div></div></section>
+<section class="sec t-cream"><div class="wrap"><div class="rowx"><div class="flow c" data-r><h2>Capital You Earned.</h2><h3>Never Captured. Until Now.</h3><p>Free feasibility review. No obligation. Clear outcome.</p>
+<div class="ctas"><a class="btn" href="https://scheduler.zoom.us/brandon-allen-j7w46l/r-d-intro-call" target="_blank" rel="noopener">Request Your Free R&amp;D Feasibility Review</a><a class="btn ghost" href="#rdc">Start My Free Estimate</a></div></div></div></div></section>
 </main>
 <footer><div class="wrap">
   <div class="fgrid five">
@@ -139,6 +180,10 @@
   </div>
   <div class="fbot"><span>&copy; 2026 Big Life Financial. All rights reserved.</span><span><a href="/privacy-policy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/terms-conditions">Terms</a> &nbsp;&middot;&nbsp; <a href="/earnings-disclaimer">Earnings Disclaimer</a></span></div>
 </div></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>window.DESK_GROUPS=[{s:2,cols:3,size:2,cls:"stat"},{s:3,unwrap:1,cols:2,size:2,cls:"lbl"},{s:5,unwrap:1,cols:2,size:4,cls:"num"},{s:6,unwrap:1,from:7,count:4,cols:2,size:2,cls:"lbl"},{s:7,cols:1,size:7,cls:"panel"}]</script>
+<script src="/assets/desk.js"></script>
 <script src="/assets/site.js"></script>
 <script src="/assets/rd-calc.js"></script>
 </body>

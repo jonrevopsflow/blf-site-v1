@@ -1,0 +1,133 @@
+/* Big Life Financial Tax Strategy page extras (page style + tax-desk.css), scoped to #blf-page. */
+#blf-page .tx{display:none}
+@media (max-width:1023px){#blf-page .d-stick,#blf-page .d-ghost{display:none!important}}
+@media (min-width:768px){
+#blf-page main.mob{display:none!important}
+#blf-page .tx{display:block!important;font-family:Roboto,system-ui,sans-serif;color:#2b3440;--n:#225279;--t:#247F82;--g:#D4AF37}
+#blf-page .tx *{box-sizing:border-box}
+#blf-page .tx h1,#blf-page .tx h2,#blf-page .tx h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;color:#183c5a;margin:0}
+#blf-page .tx p{margin:0 0 12px;font-size:17px;line-height:1.65}
+#blf-page .tx-w{max-width:1240px;margin:0 auto;padding:0 48px}
+#blf-page .tx-sec{padding:112px 0}
+#blf-page .tx h2{font-size:52px;line-height:1.08;letter-spacing:-.01em;margin-bottom:28px}
+#blf-page .tx h3{font-size:28px;line-height:1.2;margin:28px 0 10px}
+#blf-page .tx-kick{font:700 13px/1 Roboto,sans-serif!important;letter-spacing:.16em;color:var(--t);margin-bottom:18px!important}
+#blf-page .tx-b{font-weight:700;color:#183c5a}
+#blf-page .tx-btn{display:inline-flex;align-items:center;gap:12px;background:var(--n);color:#fff;font:700 18px Roboto,sans-serif;padding:20px 34px;border-radius:999px;text-decoration:none;box-shadow:0 16px 32px -14px rgba(34,82,121,.7);transition:transform .2s,box-shadow .2s,background .2s;margin-top:24px}
+#blf-page .tx-btn:hover{transform:translateY(-2px);background:#1b4466;box-shadow:0 22px 40px -16px rgba(34,82,121,.8)}
+#blf-page .tx-arr::after{content:"\2192";font-size:1.1em;transition:transform .2s}
+#blf-page .tx-btn:hover::after{transform:translateX(4px)}
+#blf-page .tx-gold{background:var(--g);color:#14283a;box-shadow:0 16px 32px -14px rgba(212,175,55,.8)}
+#blf-page .tx-gold:hover{background:#e0bd48}
+#blf-page .tx-xl{font-size:20px;padding:24px 42px}
+#blf-page .tx-xxl{font-size:24px;padding:30px 54px}
+#blf-page .tx-hero{background:linear-gradient(180deg,#EEF3F8,#fff);padding:72px 0 96px}
+#blf-page .tx-heroin{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+#blf-page .tx-bar{display:block;width:64px;height:5px;background:var(--g);border-radius:3px;margin-bottom:28px}
+#blf-page .tx h1{font-size:72px;line-height:1.02;letter-spacing:-.02em}
+#blf-page .tx-sub{font-size:21px!important;color:#46505c;margin-top:24px!important;max-width:560px}
+#blf-page .tx-proof{display:flex;gap:20px;align-items:center;margin-top:40px;padding-top:28px;border-top:1px solid #d6e0ea}
+#blf-page .tx-proof .tx-num{font:400 64px/1 "DM Serif Display",serif;color:var(--t)}
+#blf-page .tx-proof p{font-size:15px;max-width:300px;margin:0;color:#5a6470}
+#blf-page .tx-form{background:#fff;border-radius:20px;box-shadow:0 40px 80px -30px rgba(24,60,90,.45);border-top:6px solid var(--t);overflow:hidden;scroll-margin-top:110px}
+#blf-page .tx-form iframe{display:block;width:100%;height:640px;border:0}
+#blf-page .tx-stick{position:fixed;left:0;right:0;top:0;z-index:60;background:#183c5a;color:#fff;transform:translateY(-110%);transition:transform .3s;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+#blf-page .tx-stick.on{transform:none}
+#blf-page .tx-stick .tx-w{display:flex;justify-content:space-between;align-items:center;height:72px}
+#blf-page .tx-stick span{font:400 22px "DM Serif Display",serif}
+#blf-page .tx-stick .tx-btn{margin:0;padding:13px 26px;font-size:16px}
+#blf-page .tx-tint{background:#EEF3F8}
+#blf-page .tx-tint2{background:#E8F3F3}
+#blf-page .tx-g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#blf-page .tx-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#blf-page .tx-g2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+#blf-page .tx-q{background:#fff;border-radius:16px;padding:34px 26px 26px;position:relative;box-shadow:0 14px 34px -22px rgba(24,60,90,.5);border-top:4px solid var(--n)}
+#blf-page .tx-q::before{content:"\201C";position:absolute;top:-6px;left:20px;font:400 72px/1 "DM Serif Display",serif;color:var(--g)}
+#blf-page .tx-q p{font:400 20px/1.4 "DM Serif Display",serif!important;color:#183c5a;margin:14px 0 0}
+#blf-page .tx-row{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:44px}
+#blf-page .tx-row .tx-btn{margin:0;flex:none}
+#blf-page .tx-row p{margin:0}
+#blf-page .tx-lead{font-size:24px!important;font-weight:500;color:#183c5a;max-width:680px}
+#blf-page .tx-split{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px;align-items:start}
+#blf-page .tx-pin{position:sticky;top:110px}
+#blf-page .tx-tag{font:400 30px/1.2 "DM Serif Display",serif!important;color:var(--t)}
+#blf-page .tx-story{border-left:3px solid #d6e0ea;padding-left:48px}
+#blf-page .tx-story h3{font-size:30px}
+#blf-page .tx-lede{font-size:22px!important;font-weight:500;color:#183c5a;line-height:1.5!important}
+#blf-page .tx-teal{color:var(--t)!important}
+#blf-page .tx-img{border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(24,60,90,.5);position:relative}
+#blf-page .tx-img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--n),var(--t) 70%,var(--g))}
+#blf-page .tx-img img{display:block;width:100%;height:100%;object-fit:cover}
+#blf-page .tx-sm{margin-top:36px;aspect-ratio:4/3}
+#blf-page .tx-mid{align-items:center;gap:72px}
+#blf-page .tx-mid>.tx-img{aspect-ratio:4/5}
+#blf-page .tx-tall{aspect-ratio:4/5}
+#blf-page .tx-card{border-radius:20px;padding:44px}
+#blf-page .tx-card h3{margin-top:0}
+#blf-page .tx-them{background:#f4f5f7;border:1px solid #e1e4e8}
+#blf-page .tx-them,#blf-page .tx-them h3{color:#5a6470}
+#blf-page .tx-us{background:#fff;border:2px solid var(--t);box-shadow:0 30px 60px -30px rgba(36,127,130,.55)}
+#blf-page .tx ul{list-style:none;margin:16px 0 22px;padding:0}
+#blf-page .tx li{position:relative;padding:12px 0 12px 38px;border-bottom:1px solid rgba(0,0,0,.07);font-size:17px;line-height:1.5}
+#blf-page .tx-ck li::before,#blf-page .tx-x li::before{position:absolute;left:0;top:12px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px Roboto}
+#blf-page .tx-ck li::before{content:"\2713";background:var(--t);color:#fff}
+#blf-page .tx-x li::before{content:"\2715";background:#dfe2e6;color:#7a838d}
+#blf-page .tx-navy{background:#183c5a;color:#dce6ef}
+#blf-page .tx-navy h2{color:#fff;font-size:44px}
+#blf-page .tx-offer{grid-template-columns:1.35fr .65fr;gap:56px;align-items:stretch}
+#blf-page .tx-dl{gap:14px}
+#blf-page .tx-d{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:22px 22px 22px 60px;font-size:17px;line-height:1.45;color:#fff;position:relative}
+#blf-page .tx-d::before{content:"\2713";position:absolute;left:20px;top:20px;width:26px;height:26px;border-radius:50%;background:var(--g);color:#14283a;font:700 14px/26px Roboto;text-align:center}
+#blf-page .tx-span{grid-column:span 2}
+#blf-page .tx-note{margin-top:24px!important;font-weight:500;color:#fff}
+#blf-page .tx-stat{background:#fff;border-radius:22px;padding:48px 40px;display:flex;flex-direction:column;justify-content:center;border-top:6px solid var(--g)}
+#blf-page .tx-stat .tx-num{font:400 112px/1 "DM Serif Display",serif;color:var(--n);margin-bottom:18px}
+#blf-page .tx-stat p{color:#46505c}
+#blf-page .tx-goldt{color:#9a7b16!important;letter-spacing:.04em;margin-top:8px}
+#blf-page .tx-step{background:#fff;border-radius:20px;padding:40px;position:relative;box-shadow:0 14px 34px -22px rgba(24,60,90,.5)}
+#blf-page .tx-n{position:absolute;right:32px;top:20px;font:400 88px/1 "DM Serif Display",serif;color:#EEF3F8}
+#blf-page .tx-step h3{margin-top:0;font-size:34px}
+#blf-page .tx-dark{background:linear-gradient(135deg,#14283a,#183c5a 60%,#1d5f62)}
+#blf-page .tx-urg{font:400 34px/1.25 "DM Serif Display",serif!important;color:#fff;margin-bottom:22px!important}
+#blf-page .tx-urg:first-child::before{content:"";display:block;width:64px;height:5px;background:var(--g);border-radius:3px;margin-bottom:30px}
+#blf-page .tx-faq details{background:#FAF6EC;border-radius:16px;padding:28px 30px;align-self:start}
+#blf-page .tx-faq summary{cursor:pointer;font:400 22px/1.3 "DM Serif Display",serif;color:#183c5a;list-style:none;display:flex;justify-content:space-between;gap:16px}
+#blf-page .tx-faq summary::-webkit-details-marker{display:none}
+#blf-page .tx-faq summary::after{content:"+";font:300 28px/1 Roboto;color:var(--t)}
+#blf-page .tx-faq details[open] summary::after{content:"\2212"}
+#blf-page .tx-faq details p{margin:16px 0 0}
+#blf-page .tx-final{background:linear-gradient(135deg,#225279,#247F82);padding:120px 0;text-align:center}
+#blf-page .tx-n::before{content:attr(data-n)}
+#blf-page .tx-step .tx-kick{text-transform:uppercase}
+#blf-page .tx-btn{white-space:nowrap}
+#blf-page .tx-stick .tx-w{max-width:1240px}
+#blf-page .d-stick{display:none!important}
+@media (max-width:1023px){#blf-page .tx-w{padding:0 32px}
+#blf-page .tx-sec{padding:80px 0}
+#blf-page .tx h1{font-size:54px}
+#blf-page .tx h2{font-size:40px}
+#blf-page .tx-navy h2{font-size:36px}
+#blf-page .tx-heroin,#blf-page .tx-split,#blf-page .tx-offer,#blf-page .tx-mid,#blf-page .tx-g3{grid-template-columns:1fr;gap:40px}
+#blf-page .tx-g4{grid-template-columns:1fr 1fr}
+#blf-page .tx-g2{gap:20px}
+#blf-page .tx-pin{position:static}
+#blf-page .tx-story{padding-left:28px}
+#blf-page .tx-sub{max-width:none}
+#blf-page .tx-form iframe{height:620px}
+#blf-page .tx-mid>.tx-img,#blf-page .tx-tall{aspect-ratio:16/10}
+#blf-page .tx-row{flex-direction:column;align-items:flex-start;gap:20px}
+#blf-page .tx-xxl{font-size:20px;padding:24px 36px}
+#blf-page .tx-stat .tx-num{font-size:88px}
+#blf-page .tx-stick span{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:16px}
+#blf-page .tx-final{padding:88px 0}}
+@media (max-width:860px){#blf-page .tx-g2{grid-template-columns:1fr}
+#blf-page .tx-span{grid-column:auto}
+#blf-page .tx h1{font-size:48px}}
+#blf-page .tx-fimg{display:block;width:100%;height:220px;object-fit:cover;object-position:center 35%}
+#blf-page .tx-form iframe{height:600px}
+#blf-page .tx-fimg{object-position:center 22%}
+#blf-page .tx-form iframe{height:720px;background:#fff}
+#blf-page .tx-final{padding:96px 0}
+@media (max-width:1023px){#blf-page .tx-form iframe{height:700px}
+#blf-page .tx-final{padding:80px 0}}
+}

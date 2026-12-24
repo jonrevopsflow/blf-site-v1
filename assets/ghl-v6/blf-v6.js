@@ -3,13 +3,16 @@
 var routes={"/":"/home","/about":"/about","/affiliate-program":"/affiliate-program","/build-wealth":"/build-wealth","/business-growth":"/business-growth","/calculators":"/calculators","/contact-us":"/contact-us","/financial-gps":"/financial-gps","/health-insurance":"/health-insurance","/offer":"/offer","/rd-tax-credits":"/rd-tax-credits","/services":"/services","/tax-strategy-book":"/tax-strategy-book","/tax-strategy":"/tax-strategy","/team":"/team","/testimonials":"/testimonials","/wyw":"/wyw","/terms-conditions":"/terms-conditions","/privacy-policy":"/privacy-policy","/earnings-disclaimer":"/earnings-disclaimer","/do-not-sell-or-share":"/do-not-sell-or-share"};
 function mapPath(h){var m=h.match(/^([^?#]*)(.*)$/);return (routes[m[1]]||m[1])+m[2]}
 function mediaUrl(f){return (window.BLFV6_MEDIA&&window.BLFV6_MEDIA[f])||''}
-/* BLF V6 forms: send submissions to a GHL inbound webhook, show inline thank-you or error, push blf_form_success once. */
+/* BLF V6 forms: send submissions to a GHL inbound webhook, show inline thank-you or error, push blf_form_success once. Health insurance: after a successful send, redirect to the booking page once GA4 has had the event (eventCallback) or after a short timeout. */
 var BLF_FORM_WEBHOOK_URL='https://services.leadconnectorhq.com/hooks/OL0RP2ZFC5KGlOTs8V3x/webhook-trigger/12559cf7-c0af-4640-b900-417ab369893d';
 var BLF_FORM_WEBHOOKS={blf_contact_form:BLF_FORM_WEBHOOK_URL,blf_affiliate_form:BLF_FORM_WEBHOOK_URL,blf_health_insurance_form:BLF_FORM_WEBHOOK_URL};
+/* Josh's booking calendar. Old GHL form "Health Insurance Sign Up" (xNnAlofeB1YC9iL7HO7w) redirected here after submit; the short link go.appointmentcore.com/BigLifeFinHealth lands on the same page. */
+var BLF_HEALTH_BOOKING_URL='https://go.appointmentcore.com/guest/book/fGzDiv';
+var BLF_HEALTH_REDIRECT_TIMEOUT=1200;
 var BLF_FORMS={
 contact:{form_name:'blf_contact_form',lead_source:'contact_us',thanks:'Thanks, we got your message. A member of our team will reach out within one business day.'},
 affiliate:{form_name:'blf_affiliate_form',lead_source:'affiliate_program',thanks:'Thanks, we got your referral. A member of our team will reach out within one business day.'},
-health:{form_name:'blf_health_insurance_form',lead_source:'health_insurance',thanks:'Thanks, we got your request. A member of our team will reach out within one business day.'}
+health:{form_name:'blf_health_insurance_form',lead_source:'health_insurance',thanks:'Thanks, we got your request. Taking you to pick a time now.',redirect:BLF_HEALTH_BOOKING_URL}
 };
 var BLF_FORM_ERROR='Sorry, something went wrong and your message was not sent. Please try again in a moment.';
 var BLF_TRACK_KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid'];
@@ -100,11 +103,21 @@ f.parentNode.insertBefore(box,f.nextSibling);
 f.hidden=true;f.style.display='none';
 try{box.focus({preventScroll:false})}catch(e){box.focus()}
 }
-function blfPushSuccess(f,cfg){
+function blfPushSuccess(f,cfg,onEventDone){
 if(f.dataset.blfSuccessPushed)return;
 f.dataset.blfSuccessPushed='1';
 window.dataLayer=window.dataLayer||[];
-window.dataLayer.push({event:'blf_form_success',form_name:cfg.form_name,lead_source:cfg.lead_source});
+var ev={event:'blf_form_success',form_name:cfg.form_name,lead_source:cfg.lead_source};
+if(onEventDone){ev.eventCallback=onEventDone;ev.eventTimeout=BLF_HEALTH_REDIRECT_TIMEOUT}
+window.dataLayer.push(ev);
+}
+function blfRedirectOnce(url){
+var redirected=false;
+return function(){
+if(redirected)return;
+redirected=true;
+window.location.assign(url);
+};
 }
 function blfWireForms(blfRoot){
 blfReadTracking();
@@ -127,7 +140,13 @@ var send=configured?blfPost(url,blfCollect(f,cfg)):Promise.reject(new Error('web
 send.then(function(){
 f.dataset.blfSent='1';
 blfShowThanks(f,cfg);
+if(cfg.redirect){
+var go=blfRedirectOnce(cfg.redirect);
+blfPushSuccess(f,cfg,go);
+setTimeout(go,BLF_HEALTH_REDIRECT_TIMEOUT);
+}else{
 blfPushSuccess(f,cfg);
+}
 }).catch(function(){
 blfShowError(f,BLF_FORM_ERROR);
 if(btn){btn.disabled=false;btn.removeAttribute('aria-busy');if(btn.tagName==='INPUT')btn.value=label;else btn.textContent=label}

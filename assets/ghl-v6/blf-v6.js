@@ -3,10 +3,142 @@
 var routes={"/":"/home","/about":"/about","/affiliate-program":"/affiliate-program","/build-wealth":"/build-wealth","/business-growth":"/business-growth","/calculators":"/calculators","/contact-us":"/contact-us","/financial-gps":"/financial-gps","/health-insurance":"/health-insurance","/offer":"/offer","/rd-tax-credits":"/rd-tax-credits","/services":"/services","/tax-strategy-book":"/tax-strategy-book","/tax-strategy":"/tax-strategy","/team":"/team","/testimonials":"/testimonials","/wyw":"/wyw","/terms-conditions":"/terms-conditions","/privacy-policy":"/privacy-policy","/earnings-disclaimer":"/earnings-disclaimer","/do-not-sell-or-share":"/do-not-sell-or-share"};
 function mapPath(h){var m=h.match(/^([^?#]*)(.*)$/);return (routes[m[1]]||m[1])+m[2]}
 function mediaUrl(f){return (window.BLFV6_MEDIA&&window.BLFV6_MEDIA[f])||''}
+/* BLF V6 forms: send submissions to a GHL inbound webhook, show inline thank-you or error, push blf_form_success once. */
+var BLF_FORM_WEBHOOK_URL='https://services.leadconnectorhq.com/hooks/OL0RP2ZFC5KGlOTs8V3x/webhook-trigger/12559cf7-c0af-4640-b900-417ab369893d';
+var BLF_FORM_WEBHOOKS={blf_contact_form:BLF_FORM_WEBHOOK_URL,blf_affiliate_form:BLF_FORM_WEBHOOK_URL,blf_health_insurance_form:BLF_FORM_WEBHOOK_URL};
+var BLF_FORMS={
+contact:{form_name:'blf_contact_form',lead_source:'contact_us',thanks:'Thanks, we got your message. A member of our team will reach out within one business day.'},
+affiliate:{form_name:'blf_affiliate_form',lead_source:'affiliate_program',thanks:'Thanks, we got your referral. A member of our team will reach out within one business day.'},
+health:{form_name:'blf_health_insurance_form',lead_source:'health_insurance',thanks:'Thanks, we got your request. A member of our team will reach out within one business day.'}
+};
+var BLF_FORM_ERROR='Sorry, something went wrong and your message was not sent. Please try again in a moment.';
+var BLF_TRACK_KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid'];
+var BLF_TRACK_STORE='blf_form_tracking';
+function blfReadTracking(){
+var saved={};
+try{saved=JSON.parse(window.sessionStorage.getItem(BLF_TRACK_STORE)||'{}')||{}}catch(e){saved={}}
+try{
+var q=new URLSearchParams(window.location.search),changed=false;
+BLF_TRACK_KEYS.forEach(function(k){var v=q.get(k);if(v){saved[k]=v.slice(0,500);changed=true}});
+if(changed){try{window.sessionStorage.setItem(BLF_TRACK_STORE,JSON.stringify(saved))}catch(e){}}
+}catch(e){}
+return saved;
+}
+function blfFormKind(f){
+if(f.id==='josh-form')return 'health';
+var p=window.location.pathname.toLowerCase();
+if(p.indexOf('affiliate')>-1)return 'affiliate';
+if(p.indexOf('health-insurance')>-1)return 'health';
+if(p.indexOf('contact')>-1)return 'contact';
+if(f.querySelector('[name=referrer_email]'))return 'affiliate';
+if(f.querySelector('[name=first_name]')&&!f.querySelector('[name=full_name]'))return 'health';
+return 'contact';
+}
+function blfFormStyles(){
+if(document.getElementById('blf-v6-form-status-css'))return;
+var s=document.createElement('style');s.id='blf-v6-form-status-css';
+s.textContent="#blf-v6 .blf-form-status{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:20px;padding:36px;box-shadow:0 30px 60px rgba(11,31,42,.08);color:var(--body);max-width:100%;overflow-wrap:anywhere}"+
+"#blf-v6 .blf-form-status:focus{outline:2px solid var(--teal);outline-offset:3px}"+
+"#blf-v6 .blf-form-status .eyebrow{margin-bottom:12px}"+
+"#blf-v6 .blf-form-status h3{margin:0 0 8px;color:var(--ink)}"+
+"#blf-v6 .blf-form-status p{margin:0;font-size:17px;line-height:1.65;color:var(--body)}"+
+"#blf-v6 .blf-form-error{margin:14px 0 0;padding:12px 14px;border:1px solid #E3B8B8;border-left:4px solid #B23A3A;border-radius:10px;background:#FDF4F4;color:#7A1F1F;font-size:15px;line-height:1.5;overflow-wrap:anywhere}"+
+"#blf-v6 .blf-form-error:focus{outline:2px solid #B23A3A;outline-offset:2px}"+
+"#blf-v6 .form button[disabled]{opacity:.7;cursor:progress;transform:none;box-shadow:none}"+
+"@media(max-width:560px){#blf-v6 .blf-form-status{padding:24px;border-radius:16px}}";
+document.head.appendChild(s);
+}
+function blfCollect(f,cfg){
+var data={};
+Array.prototype.forEach.call(f.elements,function(el){
+if(!el.name||el.disabled)return;
+var tag=el.tagName.toLowerCase(),type=(el.type||'').toLowerCase();
+if(tag==='button'||type==='submit'||type==='button'||type==='reset'||type==='file')return;
+if(type==='checkbox'){data[el.name]=el.checked?(el.value&&el.value!=='on'?el.value:'yes'):'no';return}
+if(type==='radio'){if(el.checked)data[el.name]=el.value;else if(!(el.name in data))data[el.name]='';return}
+data[el.name]=typeof el.value==='string'?el.value.trim():el.value;
+});
+var consents=f.querySelectorAll('label.consent input[type=checkbox]');
+if(consents[0]&&!consents[0].name)data.sms_consent_non_marketing=consents[0].checked?'yes':'no';
+if(consents[1]&&!consents[1].name)data.sms_consent_marketing=consents[1].checked?'yes':'no';
+if('full_name' in data&&!('first_name' in data)){
+var parts=String(data.full_name||'').trim().split(/\s+/).filter(Boolean);
+data.first_name=parts.shift()||'';data.last_name=parts.join(' ');
+}else if(!('full_name' in data)&&('first_name' in data||'last_name' in data)){
+data.full_name=[data.first_name,data.last_name].filter(Boolean).join(' ');
+}
+data.form_name=cfg.form_name;
+data.lead_source=cfg.lead_source;
+data.page_url=window.location.href;
+var t=blfReadTracking();
+BLF_TRACK_KEYS.forEach(function(k){if(t[k])data[k]=t[k]});
+return data;
+}
+function blfPost(url,data){
+return fetch(url,{method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){
+if(!r.ok)throw new Error('HTTP '+r.status);
+return true;
+});
+}
+function blfShowError(f,msg){
+var box=f.querySelector('.blf-form-error');
+if(!box){box=document.createElement('p');box.className='blf-form-error';box.setAttribute('role','alert');box.setAttribute('aria-live','polite');box.setAttribute('tabindex','-1');
+var btn=f.querySelector('button[type=submit],button:not([type]),input[type=submit]');
+if(btn&&btn.parentNode===f)f.insertBefore(box,btn.nextSibling);else f.appendChild(box);}
+box.textContent=msg;box.hidden=false;
+try{box.focus({preventScroll:false})}catch(e){box.focus()}
+}
+function blfShowThanks(f,cfg){
+blfFormStyles();
+var box=document.createElement('div');
+box.className='blf-form-status';box.setAttribute('role','status');box.setAttribute('aria-live','polite');box.setAttribute('tabindex','-1');
+box.setAttribute('data-form-name',cfg.form_name);
+var eb=document.createElement('span');eb.className='eyebrow';eb.textContent='Thank you';
+var p=document.createElement('p');p.textContent=cfg.thanks;
+box.appendChild(eb);box.appendChild(p);
+f.parentNode.insertBefore(box,f.nextSibling);
+f.hidden=true;f.style.display='none';
+try{box.focus({preventScroll:false})}catch(e){box.focus()}
+}
+function blfPushSuccess(f,cfg){
+if(f.dataset.blfSuccessPushed)return;
+f.dataset.blfSuccessPushed='1';
+window.dataLayer=window.dataLayer||[];
+window.dataLayer.push({event:'blf_form_success',form_name:cfg.form_name,lead_source:cfg.lead_source});
+}
+function blfWireForms(blfRoot){
+blfReadTracking();
+blfRoot.querySelectorAll('form.form').forEach(function(f){
+if(f.dataset.blfWired)return;f.dataset.blfWired='1';
+var cfg=BLF_FORMS[blfFormKind(f)];
+f.setAttribute('data-form-name',cfg.form_name);
+f.addEventListener('submit',function(e){
+e.preventDefault();
+if(f.dataset.blfSending||f.dataset.blfSent)return;
+if(typeof f.checkValidity==='function'&&!f.checkValidity()){if(typeof f.reportValidity==='function')f.reportValidity();return}
+var btn=f.querySelector('button[type=submit],button:not([type]),input[type=submit]');
+var label=btn?(btn.tagName==='INPUT'?btn.value:btn.textContent):'';
+var oldErr=f.querySelector('.blf-form-error');if(oldErr)oldErr.hidden=true;
+f.dataset.blfSending='1';
+if(btn){btn.disabled=true;btn.setAttribute('aria-busy','true');if(btn.tagName==='INPUT')btn.value='Sending...';else btn.textContent='Sending...'}
+var url=BLF_FORM_WEBHOOKS[cfg.form_name]||BLF_FORM_WEBHOOK_URL;
+var configured=/^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:/])/.test(url||'');
+var send=configured?blfPost(url,blfCollect(f,cfg)):Promise.reject(new Error('webhook not configured'));
+send.then(function(){
+f.dataset.blfSent='1';
+blfShowThanks(f,cfg);
+blfPushSuccess(f,cfg);
+}).catch(function(){
+blfShowError(f,BLF_FORM_ERROR);
+if(btn){btn.disabled=false;btn.removeAttribute('aria-busy');if(btn.tagName==='INPUT')btn.value=label;else btn.textContent=label}
+}).then(function(){delete f.dataset.blfSending});
+});
+});
+}
 function init(){
 var blfRoot=document.getElementById('blf-v6');if(!blfRoot||blfRoot.dataset.designReady)return;blfRoot.dataset.designReady='1';
 blfRoot.querySelectorAll('.selector:not(.plain) ol>li').forEach(function(li){li.addEventListener('click',function(){li.parentNode.querySelectorAll(':scope>li').forEach(function(x){x.classList.remove('open')});li.classList.add('open')})});
-blfRoot.querySelectorAll('form.form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault()})});
+blfWireForms(blfRoot);
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce&&window.gsap&&window.ScrollTrigger){
 gsap.registerPlugin(ScrollTrigger);

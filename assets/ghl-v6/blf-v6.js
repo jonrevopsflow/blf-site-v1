@@ -77,7 +77,14 @@ var t=blfReadTracking();
 BLF_TRACK_KEYS.forEach(function(k){if(t[k])data[k]=t[k]});
 return data;
 }
+function blfIsProductionHost(){
+return window.location.hostname==='biglifefinancial.com'||window.location.hostname==='www.biglifefinancial.com';
+}
 function blfPost(url,data){
+if(!blfIsProductionHost()){
+console.info('[blf-v6] non-production host, live write skipped');
+return Promise.resolve(true);
+}
 return fetch(url,{method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){
 if(!r.ok)throw new Error('HTTP '+r.status);
 return true;
@@ -104,6 +111,7 @@ f.hidden=true;f.style.display='none';
 try{box.focus({preventScroll:false})}catch(e){box.focus()}
 }
 function blfPushSuccess(f,cfg,onEventDone){
+if(!blfIsProductionHost())return;
 if(f.dataset.blfSuccessPushed)return;
 f.dataset.blfSuccessPushed='1';
 window.dataLayer=window.dataLayer||[];

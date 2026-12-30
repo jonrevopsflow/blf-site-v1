@@ -88,11 +88,19 @@
     if(window.ScrollTrigger)setTimeout(function(){window.ScrollTrigger.refresh()},300);
   }
 
+  /* Only activate an embedded iframe (copy data-src into src) on the production host, over https, default port. Non-production hosts leave src unset so the embedded booking/lead tool is never reachable from a preview. */
+  function isProductionHost(){
+    if(location.protocol!=='https:')return false;
+    if(location.port!==''&&location.port!=='443')return false;
+    return location.hostname==='biglifefinancial.com'||location.hostname==='www.biglifefinancial.com';
+  }
+  function activate(el){if(el&&!el.getAttribute('src')&&isProductionHost())el.src=el.getAttribute('data-src')}
+
   /* Tax Strategy page: desktop layout (main.tx) at >=768px, mobile layout (main.mob) below. */
   function tax(){
     var txm=one('main.tx'); if(!txm)return;
     var mq=matchMedia("(min-width:768px)"),done=false;
-    function init(){if(done||!mq.matches)return;done=true;var fr=one('.tx-form iframe');if(fr&&!fr.getAttribute('src'))fr.src=fr.getAttribute('data-src');
+    function init(){if(done||!mq.matches)return;done=true;var fr=one('.tx-form iframe');activate(fr);
       var s=one('#blf-txs'),h=one('.tx-hero'),f=one('.tx-form'),fv=true,hv=true;if(!s||!h||!f)return;
       function u(){s.classList.toggle('on',!hv&&!fv)}
       var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.target===h)hv=x.isIntersecting;else fv=x.isIntersecting});u()});o.observe(h);o.observe(f);
@@ -100,7 +108,7 @@
     init();mq.addEventListener?mq.addEventListener('change',init):mq.addListener(init);
     /* only one Zoom scheduler embed may be live at a time; two instances on one page leave the visible one blank */
     var m=one('#blf-mobook'),d=one('.tx-form iframe');
-    function sync(){if(!m||!d)return;if(mq.matches){if(m.getAttribute('src'))m.removeAttribute('src');if(!d.getAttribute('src'))d.src=d.getAttribute('data-src')}else{if(d.getAttribute('src'))d.removeAttribute('src');if(!m.getAttribute('src'))m.src=m.getAttribute('data-src')}}
+    function sync(){if(!m||!d)return;if(mq.matches){if(m.getAttribute('src'))m.removeAttribute('src');activate(d)}else{if(d.getAttribute('src'))d.removeAttribute('src');activate(m)}}
     sync();mq.addEventListener?mq.addEventListener('change',sync):mq.addListener(sync);
   }
 

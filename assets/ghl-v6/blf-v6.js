@@ -3,18 +3,21 @@
 var routes={"/":"/home","/about":"/about","/affiliate-program":"/affiliate-program","/build-wealth":"/build-wealth","/business-growth":"/business-growth","/calculators":"/calculators","/contact-us":"/contact-us","/financial-gps":"/financial-gps","/health-insurance":"/health-insurance","/offer":"/offer","/rd-tax-credits":"/rd-tax-credits","/services":"/services","/tax-strategy-book":"/tax-strategy-book","/tax-strategy":"/tax-strategy","/team":"/team","/testimonials":"/testimonials","/wyw":"/wyw","/terms-conditions":"/terms-conditions","/privacy-policy":"/privacy-policy","/earnings-disclaimer":"/earnings-disclaimer","/do-not-sell-or-share":"/do-not-sell-or-share"};
 function mapPath(h){var m=h.match(/^([^?#]*)(.*)$/);return (routes[m[1]]||m[1])+m[2]}
 function mediaUrl(f){return (window.BLFV6_MEDIA&&window.BLFV6_MEDIA[f])||''}
-/* BLF V6 forms: send submissions to a GHL inbound webhook, show inline thank-you or error, push blf_form_success once. Health insurance: after a successful send, redirect to the booking page once GA4 has had the event (eventCallback) or after a short timeout. */
-var BLF_FORM_WEBHOOK_URL='https://services.leadconnectorhq.com/hooks/OL0RP2ZFC5KGlOTs8V3x/webhook-trigger/12559cf7-c0af-4640-b900-417ab369893d';
-var BLF_FORM_WEBHOOKS={blf_contact_form:BLF_FORM_WEBHOOK_URL,blf_affiliate_form:BLF_FORM_WEBHOOK_URL,blf_health_insurance_form:BLF_FORM_WEBHOOK_URL};
+/* BLF V6 forms: send submissions to the blf-form-proxy Vercel function, which holds the real GHL webhook URL server-side. Shows inline thank-you or error, pushes blf_form_success once. Health insurance: after a successful send, redirect to the booking page once GA4 has had the event (eventCallback) or after a short timeout. */
+var BLF_PROXY_URL='https://blf-form-proxy.vercel.app/api/lead';
 /* Josh's booking calendar. Old GHL form "Health Insurance Sign Up" (xNnAlofeB1YC9iL7HO7w) redirected here after submit; the short link go.appointmentcore.com/BigLifeFinHealth lands on the same page. */
 var BLF_HEALTH_BOOKING_URL='https://go.appointmentcore.com/guest/book/fGzDiv';
 var BLF_HEALTH_REDIRECT_TIMEOUT=1200;
+var BLF_FETCH_TIMEOUT=12000;
 var BLF_FORMS={
-contact:{form_name:'blf_contact_form',lead_source:'contact_us',thanks:'Thanks, we got your message. A member of our team will reach out within one business day.'},
-affiliate:{form_name:'blf_affiliate_form',lead_source:'affiliate_program',thanks:'Thanks, we got your referral. A member of our team will reach out within one business day.'},
-health:{form_name:'blf_health_insurance_form',lead_source:'health_insurance',thanks:'Thanks, we got your request. Taking you to pick a time now.',redirect:BLF_HEALTH_BOOKING_URL}
+contact:{form_name:'blf_contact_form',lead_source:'contact_us',thanks:'Thanks, we got your message. A member of our team will reach out within one business day.',fields:['how_can_we_help','current_financial_stage','message']},
+affiliate:{form_name:'blf_affiliate_form',lead_source:'affiliate_program',thanks:'Thanks, we got your referral. A member of our team will reach out within one business day.',fields:['business_name','referrer_name','referrer_email']},
+health:{form_name:'blf_health_insurance_form',lead_source:'health_insurance',thanks:'Thanks, we got your request. Taking you to pick a time now.',redirect:BLF_HEALTH_BOOKING_URL,fields:['sms_consent_non_marketing','sms_consent_marketing']}
 };
 var BLF_FORM_ERROR='Sorry, something went wrong and your message was not sent. Please try again in a moment.';
+var BLF_PREVIEW_LABEL='Preview only: this submission was not sent.';
+var BLF_COMMON_FIELDS=['form_name','lead_source','page_url','utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','idempotency_key','blf_company_website','first_name','last_name','full_name','email','phone'];
+var BLF_FIELD_LIMITS={first_name:120,last_name:120,full_name:120,business_name:120,referrer_name:120,current_financial_stage:120,email:254,referrer_email:254,phone:40,sms_consent_non_marketing:40,sms_consent_marketing:40,message:4000,how_can_we_help:4000,page_url:2000,idempotency_key:80,blf_company_website:200,utm_source:500,utm_medium:500,utm_campaign:500,utm_content:500,utm_term:500,gclid:500};
 var BLF_TRACK_KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid'];
 var BLF_TRACK_STORE='blf_form_tracking';
 function blfReadTracking(){
@@ -48,46 +51,65 @@ s.textContent="#blf-v6 .blf-form-status{background:#fff;border:1px solid var(--l
 "#blf-v6 .blf-form-error{margin:14px 0 0;padding:12px 14px;border:1px solid #E3B8B8;border-left:4px solid #B23A3A;border-radius:10px;background:#FDF4F4;color:#7A1F1F;font-size:15px;line-height:1.5;overflow-wrap:anywhere}"+
 "#blf-v6 .blf-form-error:focus{outline:2px solid #B23A3A;outline-offset:2px}"+
 "#blf-v6 .form button[disabled]{opacity:.7;cursor:progress;transform:none;box-shadow:none}"+
+"#blf-v6 .blf-preview-label{margin:14px 0 0;padding:10px 14px;border:1px dashed var(--gold-deep);border-radius:10px;background:#FBF4E4;color:var(--ink);font-size:14px;font-weight:600}"+
 "@media(max-width:560px){#blf-v6 .blf-form-status{padding:24px;border-radius:16px}}";
 document.head.appendChild(s);
 }
-function blfCollect(f,cfg){
-var data={};
+function blfCollect(f,cfg,idKey){
+var raw={};
 Array.prototype.forEach.call(f.elements,function(el){
 if(!el.name||el.disabled)return;
 var tag=el.tagName.toLowerCase(),type=(el.type||'').toLowerCase();
 if(tag==='button'||type==='submit'||type==='button'||type==='reset'||type==='file')return;
-if(type==='checkbox'){data[el.name]=el.checked?(el.value&&el.value!=='on'?el.value:'yes'):'no';return}
-if(type==='radio'){if(el.checked)data[el.name]=el.value;else if(!(el.name in data))data[el.name]='';return}
-data[el.name]=typeof el.value==='string'?el.value.trim():el.value;
+if(type==='checkbox'){raw[el.name]=el.checked?(el.value&&el.value!=='on'?el.value:'yes'):'no';return}
+if(type==='radio'){if(el.checked)raw[el.name]=el.value;else if(!(el.name in raw))raw[el.name]='';return}
+raw[el.name]=typeof el.value==='string'?el.value.trim():el.value;
 });
 var consents=f.querySelectorAll('label.consent input[type=checkbox]');
-if(consents[0]&&!consents[0].name)data.sms_consent_non_marketing=consents[0].checked?'yes':'no';
-if(consents[1]&&!consents[1].name)data.sms_consent_marketing=consents[1].checked?'yes':'no';
-if('full_name' in data&&!('first_name' in data)){
-var parts=String(data.full_name||'').trim().split(/\s+/).filter(Boolean);
-data.first_name=parts.shift()||'';data.last_name=parts.join(' ');
-}else if(!('full_name' in data)&&('first_name' in data||'last_name' in data)){
-data.full_name=[data.first_name,data.last_name].filter(Boolean).join(' ');
+if(consents[0]&&!consents[0].name)raw.sms_consent_non_marketing=consents[0].checked?'yes':'no';
+if(consents[1]&&!consents[1].name)raw.sms_consent_marketing=consents[1].checked?'yes':'no';
+if('full_name' in raw&&!('first_name' in raw)){
+var parts=String(raw.full_name||'').trim().split(/\s+/).filter(Boolean);
+raw.first_name=parts.shift()||'';raw.last_name=parts.join(' ');
+}else if(!('full_name' in raw)&&('first_name' in raw||'last_name' in raw)){
+raw.full_name=[raw.first_name,raw.last_name].filter(Boolean).join(' ');
 }
-data.form_name=cfg.form_name;
-data.lead_source=cfg.lead_source;
-data.page_url=window.location.href;
+raw.form_name=cfg.form_name;
+raw.lead_source=cfg.lead_source;
+raw.page_url=window.location.href;
 var t=blfReadTracking();
-BLF_TRACK_KEYS.forEach(function(k){if(t[k])data[k]=t[k]});
+BLF_TRACK_KEYS.forEach(function(k){if(t[k])raw[k]=t[k]});
+if(idKey)raw.idempotency_key=idKey;
+/* Drop any key the proxy doesn't allow for this form, and enforce the same per-field length limits the proxy enforces, so an over-limit field fails fast in the browser instead of round-tripping. */
+var allowed=BLF_COMMON_FIELDS.concat(cfg.fields||[]);
+var data={};
+allowed.forEach(function(k){if(k in raw)data[k]=raw[k]});
+for(var k in data){
+var limit=BLF_FIELD_LIMITS[k];
+if(limit&&typeof data[k]==='string'&&data[k].length>limit)return null;
+}
 return data;
 }
 function blfIsProductionHost(){
-return window.location.hostname==='biglifefinancial.com'||window.location.hostname==='www.biglifefinancial.com';
+var loc=window.location;
+if(loc.protocol!=='https:')return false;
+if(loc.port!==''&&loc.port!=='443')return false;
+return loc.hostname==='biglifefinancial.com'||loc.hostname==='www.biglifefinancial.com';
 }
 function blfPost(url,data){
 if(!blfIsProductionHost()){
 console.info('[blf-v6] non-production host, live write skipped');
 return Promise.resolve(true);
 }
-return fetch(url,{method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){
+var ctrl=window.AbortController?new AbortController():null;
+var timer=ctrl?setTimeout(function(){ctrl.abort()},BLF_FETCH_TIMEOUT):null;
+return fetch(url,{method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined}).then(function(r){
+if(timer)clearTimeout(timer);
 if(!r.ok)throw new Error('HTTP '+r.status);
 return true;
+},function(err){
+if(timer)clearTimeout(timer);
+throw err;
 });
 }
 function blfShowError(f,msg){
@@ -106,6 +128,10 @@ box.setAttribute('data-form-name',cfg.form_name);
 var eb=document.createElement('span');eb.className='eyebrow';eb.textContent='Thank you';
 var p=document.createElement('p');p.textContent=cfg.thanks;
 box.appendChild(eb);box.appendChild(p);
+if(!blfIsProductionHost()){
+var preview=document.createElement('p');preview.className='blf-preview-label';preview.textContent=BLF_PREVIEW_LABEL;
+box.appendChild(preview);
+}
 f.parentNode.insertBefore(box,f.nextSibling);
 f.hidden=true;f.style.display='none';
 try{box.focus({preventScroll:false})}catch(e){box.focus()}
@@ -127,12 +153,27 @@ redirected=true;
 window.location.assign(url);
 };
 }
+function blfAddHoneypot(f){
+if(f.querySelector('[name=blf_company_website]'))return;
+var hp=document.createElement('input');
+hp.type='text';hp.name='blf_company_website';hp.setAttribute('autocomplete','off');
+hp.setAttribute('tabindex','-1');hp.setAttribute('aria-hidden','true');
+hp.style.cssText='position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
+f.appendChild(hp);
+}
+function blfIdempotencyKey(f){
+if(!f.dataset.blfIdempotencyKey){
+f.dataset.blfIdempotencyKey=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():('blf-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+}
+return f.dataset.blfIdempotencyKey;
+}
 function blfWireForms(blfRoot){
 blfReadTracking();
 blfRoot.querySelectorAll('form.form').forEach(function(f){
 if(f.dataset.blfWired)return;f.dataset.blfWired='1';
 var cfg=BLF_FORMS[blfFormKind(f)];
 f.setAttribute('data-form-name',cfg.form_name);
+blfAddHoneypot(f);
 f.addEventListener('submit',function(e){
 e.preventDefault();
 if(f.dataset.blfSending||f.dataset.blfSent)return;
@@ -140,15 +181,14 @@ if(typeof f.checkValidity==='function'&&!f.checkValidity()){if(typeof f.reportVa
 var btn=f.querySelector('button[type=submit],button:not([type]),input[type=submit]');
 var label=btn?(btn.tagName==='INPUT'?btn.value:btn.textContent):'';
 var oldErr=f.querySelector('.blf-form-error');if(oldErr)oldErr.hidden=true;
+var data=blfCollect(f,cfg,blfIdempotencyKey(f));
+if(!data){blfShowError(f,BLF_FORM_ERROR);return}
 f.dataset.blfSending='1';
 if(btn){btn.disabled=true;btn.setAttribute('aria-busy','true');if(btn.tagName==='INPUT')btn.value='Sending...';else btn.textContent='Sending...'}
-var url=BLF_FORM_WEBHOOKS[cfg.form_name]||BLF_FORM_WEBHOOK_URL;
-var configured=/^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:/])/.test(url||'');
-var send=configured?blfPost(url,blfCollect(f,cfg)):Promise.reject(new Error('webhook not configured'));
-send.then(function(){
+blfPost(BLF_PROXY_URL,data).then(function(){
 f.dataset.blfSent='1';
 blfShowThanks(f,cfg);
-if(cfg.redirect){
+if(cfg.redirect&&blfIsProductionHost()){
 var go=blfRedirectOnce(cfg.redirect);
 blfPushSuccess(f,cfg,go);
 setTimeout(go,BLF_HEALTH_REDIRECT_TIMEOUT);
@@ -162,7 +202,19 @@ if(btn){btn.disabled=false;btn.removeAttribute('aria-busy');if(btn.tagName==='IN
 });
 });
 }
+function blfGuardAllForms(){
+document.querySelectorAll('form').forEach(function(f){
+if(f.dataset.blfGuarded)return;f.dataset.blfGuarded='1';
+var method=(f.getAttribute('method')||'').toLowerCase();
+if(!method||method==='get')f.setAttribute('method','post');
+if(!f.getAttribute('action'))f.setAttribute('action',window.location.pathname);
+f.addEventListener('submit',function(e){
+if(!f.dataset.blfWired)e.preventDefault();
+});
+});
+}
 function init(){
+blfGuardAllForms();
 var blfRoot=document.getElementById('blf-v6');if(!blfRoot||blfRoot.dataset.designReady)return;blfRoot.dataset.designReady='1';
 blfRoot.querySelectorAll('.selector:not(.plain) ol>li').forEach(function(li){li.addEventListener('click',function(){li.parentNode.querySelectorAll(':scope>li').forEach(function(x){x.classList.remove('open')});li.classList.add('open')})});
 blfWireForms(blfRoot);

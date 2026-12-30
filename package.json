@@ -1,0 +1,8 @@
+{
+  "name": "blf-site",
+  "private": true,
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "test": "python3 tests/browser_test.py"
+  }
+}
